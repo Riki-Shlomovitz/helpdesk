@@ -1,7 +1,7 @@
 const ROLES = Object.freeze({
-    EMPLOYEE : 'employee',
-    TECHNICIAN : 'technician',
-    ADMIN : 'admin'
+    EMPLOYEE : 'Employee',
+    TECHNICIAN : 'Technician',
+    ADMIN : 'Admin'
 });
 
 module.exports = ROLES;
