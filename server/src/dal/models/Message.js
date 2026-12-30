@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const massageSchema = new mongoose.Schema(
+const messageSchema = new mongoose.Schema(
     {
         ticket: { type: mongoose.Schema.Types.ObjectId, ref: 'Ticket', required: true },
         sender: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -8,4 +8,4 @@ const massageSchema = new mongoose.Schema(
     },{timestamps: true}
 );
 
-module.exports = mongoose.model('Massage', massageSchema);
+module.exports = mongoose.model('Message', messageSchema);

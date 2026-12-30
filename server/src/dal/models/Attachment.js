@@ -7,7 +7,7 @@ const attachmentSchema = new mongoose.Schema(
         originalName: { type: String, required: true },
         storedName: { type: String, required: true },
         mimeType: { type: String, required: true },
-        size: { type: Number, require: true },
+        size: { type: Number, required: true },
 
     },{timestamps: true}
 );
