@@ -11,4 +11,8 @@ const login = async (req, res) =>{
     sendSuccess(res, user , 200)
 }
 
-module.exports = { register, login };
+const me = (req, res) =>{
+    sendSuccess(res,req.user);
+}
+
+module.exports = { register, login, me };

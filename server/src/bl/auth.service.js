@@ -1,6 +1,6 @@
 const AppError = require('../shared/utils/AppError');
 const { hashPassword, comparePassword } = require('../shared/utils/password');
-const { createToken } = require('../shared/utils/token');
+const { createToken, verifyToken } = require('../shared/utils/token');
 const userRepository = require('../dal/repositories/user.repository');
 
 const withoutPassword = (user) => {
@@ -31,4 +31,12 @@ const login = async ({ email, password }) => {
 
     return { token: createToken(user), user: withoutPassword(user) };
 };
-module.exports = { register, login };
+
+const getUserByToken = async (token) => {
+    const payload = verifyToken(token);
+    const user = await userRepository.findById(payload.id);
+    if (!user || !user.isActive)
+        throw new AppError('Authentication required', 401);
+    return user;
+}
+module.exports = { register, login, getUserByToken };

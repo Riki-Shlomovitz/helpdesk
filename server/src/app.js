@@ -3,8 +3,13 @@ const { requestLogger } = require('./api/middlewares/requestLogger');
 const { notFound } = require('./api/middlewares/notFound');
 const { errorHandler } = require('./api/middlewares/errorHandler');
 const routes = require('./api/routes');
+const helmet = require('helmet');
+const cors = require('cors');
+const env = require('./shared/config/env');
 
 const app = express();
+app.use(helmet());
+app.use(cors({ origin: env.clientUrl }));
 app.use(requestLogger);
 app.use(express.json());
 
