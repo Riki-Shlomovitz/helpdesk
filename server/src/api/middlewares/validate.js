@@ -6,7 +6,7 @@ const validate = (schema) => {
         if (error)
             return next(new AppError(error.message, 400))
         else
-            req.body = val;
+            req.body = value;
         next()
     };
 };

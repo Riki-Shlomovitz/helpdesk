@@ -1,5 +1,5 @@
-const authService = require('../../bl/auth.service');
-const sendSuccess = require('../../shared/utils/apiResponse')
+const  authService  = require('../../bl/auth.service');
+const { sendSuccess } = require('../../shared/utils/apiResponse')
 
 const register = async (req, res) =>{
     const user = await authService.register(req.body);
