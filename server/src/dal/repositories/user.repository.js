@@ -12,4 +12,12 @@ const create = (data) => {
   return User.create(data);
 };
 
-module.exports = { findByEmail, findById, create };
+const findAll = (filter) => {
+  return User.find(filter).sort({ createdAt: -1 });
+};
+
+const updateById = (id, data) => {
+  return User.findByIdAndUpdate(id, data, { returnDocument: 'after', runValidators: true });
+};
+
+module.exports = { findByEmail, findById, create, findAll, updateById };
