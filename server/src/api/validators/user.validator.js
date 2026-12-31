@@ -18,3 +18,5 @@ const updateUserSchema = joi.object({
     role: joi.string().valid(...Object.values(ROLES)),
     isActive: joi.boolean()
 }).min(1);
+
+module.exports = { createUserSchema, updateUserSchema };
